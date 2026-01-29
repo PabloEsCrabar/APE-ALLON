@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>APEALLON // AEROSPACE</title>
+    <title>APEALLON // BUDGET AEROSPACE</title>
     <style>
         body { 
             background-color: #050505; 
@@ -15,9 +15,25 @@
 
         .container { max-width: 900px; margin: auto; padding: 40px 20px; }
 
-        header { border-bottom: 1px solid #222; padding-bottom: 20px; margin-bottom: 50px; }
-        h1 { color: #fff; margin: 0; font-size: 1.4rem; letter-spacing: 4px; text-transform: uppercase; }
-        .status-line { color: #00ff00; font-size: 0.7rem; margin-top: 8px; opacity: 0.7; line-height: 1.4; }
+        header { 
+            border-bottom: 1px solid #333; 
+            padding-bottom: 20px; 
+            margin-bottom: 50px; 
+            position: relative;
+        }
+
+        /* Satirical "Low Budget" warning */
+        header::after {
+            content: "FUNDING STATUS: 0.00€ // LUNCH MONEY DEPLETED";
+            position: absolute;
+            right: 0;
+            top: 0;
+            font-size: 10px;
+            color: #ff4444;
+        }
+
+        h1 { color: #fff; margin: 0; font-size: 1.6rem; letter-spacing: 5px; text-transform: uppercase; }
+        .status-line { color: #00ff00; font-size: 0.75rem; margin-top: 8px; opacity: 0.8; line-height: 1.4; border-left: 2px solid #00ff00; padding-left: 10px; }
 
         .stage {
             position: relative;
@@ -25,17 +41,17 @@
             height: 500px;
             background: #000;
             overflow: hidden;
-            border: 1px solid #333;
+            border: 2px solid #444; /* Upgraded from 1px because duct tape is thick */
             margin-bottom: 80px;
             image-rendering: -webkit-optimize-contrast;
-            cursor: crosshair;
+            cursor: help;
         }
 
         .layer-bg { 
             position: absolute; 
             width: 115%; height: 115%; top: -7.5%; left: -7.5%;
             z-index: 1; object-fit: cover;
-            filter: brightness(1.2) contrast(1.1);
+            filter: brightness(1.2) contrast(1.1) grayscale(0.2);
             transition: transform 0.1s ease-out;
             pointer-events: none;
         }
@@ -46,12 +62,13 @@
             pointer-events: none;
         }
 
+        /* The "Scanning" line now looks a bit more 'unstable' */
         .scanner {
-            position: absolute; width: 100%; height: 1px;
-            background: rgba(0, 255, 255, 0.4);
-            box-shadow: 0 0 10px rgba(0, 255, 255, 0.6);
+            position: absolute; width: 100%; height: 2px;
+            background: rgba(0, 255, 255, 0.2);
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
             z-index: 3; top: 0;
-            animation: scan 5s linear infinite;
+            animation: scan 3s steps(60) infinite;
         }
 
         @keyframes scan { 0% { top: 0%; } 100% { top: 100%; } }
@@ -60,26 +77,41 @@
             border-left: 1px solid #333; 
             padding-left: 30px; 
             margin-bottom: 120px; 
+            position: relative;
         }
 
-        h2 { color: #eee; font-size: 1.2rem; text-transform: uppercase; margin-bottom: 20px; letter-spacing: 1px; }
-        .post-img { width: 100%; max-height: 500px; object-fit: cover; border: 1px solid #222; margin: 20px 0; }
-        p { color: #999; font-size: 0.95rem; line-height: 1.8; margin-bottom: 20px; }
-
-        .mission-list {
-            list-style: none;
-            padding: 0;
-            margin: 20px 0;
+        /* Bullet hole/Scrap metal aesthetic for post markers */
+        article::before {
+            content: "●";
+            position: absolute;
+            left: -6px;
+            top: 0;
+            color: #444;
         }
 
+        h2 { color: #eee; font-size: 1.3rem; text-transform: uppercase; margin-bottom: 20px; letter-spacing: 2px; border-bottom: 1px solid #222; display: inline-block; padding-bottom: 5px; }
+        .post-img { width: 100%; max-height: 500px; object-fit: cover; border: 1px solid #222; margin: 20px 0; filter: contrast(1.2); }
+        p { color: #aaa; font-size: 1rem; line-height: 1.8; margin-bottom: 20px; }
+
+        .mission-list { list-style: none; padding: 0; margin: 20px 0; }
         .mission-item {
-            background: rgba(20, 20, 20, 0.5);
-            border: 1px solid #222;
-            padding: 15px;
-            margin-bottom: 10px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px dashed #444;
+            padding: 20px;
+            margin-bottom: 15px;
         }
+        .mission-item strong { color: #00ff00; font-size: 0.9rem; letter-spacing: 1px; }
 
-        .mission-item strong { color: #00ff00; font-size: 0.8rem; }
+        .budget-stamp {
+            color: #ff4444;
+            font-weight: bold;
+            border: 2px solid #ff4444;
+            display: inline-block;
+            padding: 5px 10px;
+            transform: rotate(-5deg);
+            margin-bottom: 15px;
+            font-size: 0.8rem;
+        }
 
         footer {
             text-align: center;
@@ -87,7 +119,8 @@
             border-top: 1px solid #222;
             font-size: 0.7rem;
             color: #444;
-            letter-spacing: 1px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
         }
     </style>
 </head>
@@ -95,8 +128,12 @@
 
 <div class="container">
     <header>
-        <h1>APEALLON // Space Program</h1>
-        <div class="status-line">● Totaly Serious! To the governments watching: I want to clarify its just a joke please dont send anyone.</div>
+        <h1>APEALLON // Aerospace</h1>
+        <div class="status-line">
+            LOG_ID: SOLO_DEV_01 // 
+            STATUS: TOTALY SERIOUS! // 
+            DISCLAIMER: This is a joke for legal reasons. To the guys in suits: Please don't raid my bedroom, I have nothing but a barrel and a dream.
+        </div>
     </header>
 
     <div class="stage" id="scene">
@@ -106,65 +143,67 @@
     </div>
 
     <article>
+        <div class="budget-stamp">PROJECT VISION: 10/10 // BANK ACCOUNT: 0/10</div>
         <h2>I have a dream</h2>
         <img src="./zond-actual.jpg" class="post-img">
         <p>
-            Welcome to the Apeallon Space Program. While others see physics, we see opportunity. 
-            The goal is simple: Put an ape on the moon within the next 24 months. 
-            I am working day and night—fueled by caffeine and ambition—to bridge the gap between Earth and the lunar surface. 
-            We aren't just building a rocket; we're securing the Space Cheez.
+            Welcome to the Apeallon Space Program—the only space agency operating out of a garage with a stolen Wi-Fi password. While the rest of the world looks at the stars and sees complex physics, I see a prime opportunity to do something everyone else is too "sane" to try. 
+            <br><br>
+            My mission is simple, singular, and slightly hairy: Put an ape on the moon within 24 months. I am working day and night—fueled by extreme amounts of caffeine and a complete lack of a social life—to bridge the gap between Earth and the lunar surface. Why? Because the legends of the Space Cheez are true, and I’m not letting NASA get there first.
         </p>
     </article>
 	
     <article>
-        <h2>The Plan: Future Missions</h2>
+        <h2>The Plan: Future Missions (If I don't get grounded)</h2>
         <img src="./spacemission.jpg" class="post-img">
         <p>
-            After some thought I realised I cant just send a monkey to the moon which means I should really try doing other stuff before the mission. These things are:
+            After a long conversation with myself in the mirror, I realized I can’t just catapult a monkey into the void on day one. I need to prove I can reach the clouds before I reach for the stars. The roadmap for my solo conquest includes:
         </p>
         
         <div class="mission-list">
             <div class="mission-item">
                 <strong>01: THE S.C.I.M.P.</strong><br>
-                Stratospheric Camera Imagery Mounted Platform. Will be a zond with a balloon on it to Scout the Sky.
+                <em>Stratospheric Camera Imagery Mounted Platform.</em> Basically a Zond with a high-end party balloon attached. It will scout the sky and hopefully not get shot down by a confused neighbor.
             </div>
             <div class="mission-item">
                 <strong>02: O.R.A.N.G.U.T.A.N. BASE</strong><br>
-                Orbital Research And Next-Generation Universal Terrestrial Aerial Node. Will be a sky castle like the russian ISS module.
+                <em>Orbital Research And Next-Generation Universal Terrestrial Aerial Node.</em> I’m aiming for a Russian ISS module aesthetic, but airtight. "Airtight" being the key word I'm currently researching on YouTube.
             </div>
         </div>
     </article>
 
     <article>
+        <div class="budget-stamp">MANUFACTURING COST: 20.00€</div>
         <h2>Cockpit Unit: Primary Fabrication</h2>
         <img src="./cockpit-build.jpg" class="post-img">
         <p>
-            I am currently working on a lot of things such as the Cockpit. 
-            It will be made out of 220L steel barrel for whopping 20 euros, 
-            but its worth it since I already cheaped out on the nav pannel. 
-            I have made diy Artificial horizon indicator and a lot more.
+            Current progress is booming. The Cockpit is being fashioned out of a 220L steel barrel I found for 20 euros. That is the price of a large pizza, but with significantly more structural integrity and zero pepperoni. 
+            <br><br>
+            It's a justified splurge since I already cheaped out on the nav panel (shoutout to cardboard and duct tape). I have hand-built a DIY Artificial Horizon indicator so the ape will at least know which way is "up" while he's hurtling towards his destiny at speeds his ancestors never dreamed of.
         </p>
     </article>
 
     <article>
+        <div class="budget-stamp">THERMAL RATING: "HOPEFULLY REFLECTIVE"</div>
         <h2>Thermal Shielding: aluminum foil</h2>
         <img src="./aluminum-foil.jpg" class="post-img">
         <p>
-            Since space is not actully cold but really really hot at least in orbit, 
-            I am looking for materials to cover the rocket with that would be:<br><br>
-            A: Beta Cloth (but its expensive and my mom would kill me for bringing fiberglass home)<br>
-            B: cotton fabric to simulate Beta Cloth with aluminum foil under it
+            Since space isn't actually cold but aggressively hot in orbit, I need shielding. My research (a 5-minute Google search) gave me two choices:
+            <br><br>
+            <strong>A: Beta Cloth.</strong> The fancy NASA fabric. It's expensive and my mom would kill me for bringing fiberglass home. "But Mom, it's for the moon!" usually ends with me doing the dishes, not building a spacecraft.
+            <br><br>
+            <strong>B: The Burrito Method.</strong> Cotton fabric over layers of kitchen-grade aluminum foil. It reflects the sun, looks professional-ish from a distance, and keeps the ape from being medium-rare by the time he reaches the moon.
         </p>
     </article>
 
-    <article style="border-left: 1px solid #00ff00;">
-        <h2 style="color: #00ff00;">I am sending an ape to the moon and theres a lot You can do to stop Me</h2>
+    <article style="border-left: 1px solid #00ff00; background: rgba(0, 255, 0, 0.02); padding: 40px;">
+        <h2 style="color: #00ff00; margin: 0;">I am sending an ape to the moon and theres a lot You can do to stop Me (But please don't, I've already spent the 20 euros)</h2>
     </article>
 
 </div>
 
 <footer>
-    &copy; 2026 APEALLON AEROSPACE - FOR INTERNAL USE ONLY
+    &copy; 2026 APEALLON AEROSPACE // NO STAFF // NO BUDGET // JUST VIBES
 </footer>
 
 <script>
