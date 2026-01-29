@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APEALLON // AEROSPACE</title>
+    <style>
+        body { 
+            background-color: #050505; 
+            color: #d1d1d1; 
+            font-family: 'Courier New', monospace; 
+            margin: 0; 
+            overflow-x: hidden;
+        }
+
+        .container { max-width: 900px; margin: auto; padding: 40px 20px; }
+
+        header { border-bottom: 1px solid #222; padding-bottom: 20px; margin-bottom: 50px; }
+        h1 { color: #fff; margin: 0; font-size: 1.4rem; letter-spacing: 4px; text-transform: uppercase; }
+        .status-line { color: #00ff00; font-size: 0.7rem; margin-top: 8px; opacity: 0.7; line-height: 1.4; }
+
+        .stage {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            background: #000;
+            overflow: hidden;
+            border: 1px solid #333;
+            margin-bottom: 80px;
+            image-rendering: -webkit-optimize-contrast;
+            cursor: crosshair;
+        }
+
+        .layer-bg { 
+            position: absolute; 
+            width: 115%; height: 115%; top: -7.5%; left: -7.5%;
+            z-index: 1; object-fit: cover;
+            filter: brightness(1.2) contrast(1.1);
+            transition: transform 0.1s ease-out;
+            pointer-events: none;
+        }
+
+        .layer-fg { 
+            position: absolute; height: 95%; bottom: -5%; right: 10%;
+            z-index: 2; transition: transform 0.15s ease-out;
+            pointer-events: none;
+        }
+
+        .scanner {
+            position: absolute; width: 100%; height: 1px;
+            background: rgba(0, 255, 255, 0.4);
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.6);
+            z-index: 3; top: 0;
+            animation: scan 5s linear infinite;
+        }
+
+        @keyframes scan { 0% { top: 0%; } 100% { top: 100%; } }
+
+        article { 
+            border-left: 1px solid #333; 
+            padding-left: 30px; 
+            margin-bottom: 120px; 
+        }
+
+        h2 { color: #eee; font-size: 1.2rem; text-transform: uppercase; margin-bottom: 20px; letter-spacing: 1px; }
+        .post-img { width: 100%; max-height: 500px; object-fit: cover; border: 1px solid #222; margin: 20px 0; }
+        p { color: #999; font-size: 0.95rem; line-height: 1.8; margin-bottom: 20px; }
+
+        .mission-list {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+        }
+
+        .mission-item {
+            background: rgba(20, 20, 20, 0.5);
+            border: 1px solid #222;
+            padding: 15px;
+            margin-bottom: 10px;
+        }
+
+        .mission-item strong { color: #00ff00; font-size: 0.8rem; }
+
+        footer {
+            text-align: center;
+            padding: 60px;
+            border-top: 1px solid #222;
+            font-size: 0.7rem;
+            color: #444;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>APEALLON // Space Program</h1>
+        <div class="status-line">● Totaly Serious! To the governments watching: I want to clarify its just a joke please dont send anyone.</div>
+    </header>
+
+    <div class="stage" id="scene">
+        <div class="scanner"></div>
+        <img src="./station-interior.jpg" class="layer-bg" id="bg"> 
+        <img src="./man-cutout.png" class="layer-fg" id="fg">
+    </div>
+
+    <article>
+        <h2>I have a dream</h2>
+        <img src="./zond-actual.jpg" class="post-img">
+        <p>
+            Welcome to the Apeallon Space Program. While others see physics, we see opportunity. 
+            The goal is simple: Put an ape on the moon within the next 24 months. 
+            I am working day and night—fueled by caffeine and ambition—to bridge the gap between Earth and the lunar surface. 
+            We aren't just building a rocket; we're securing the Space Cheez.
+        </p>
+    </article>
+	
+    <article>
+        <h2>The Plan: Future Missions</h2>
+        <img src="./spacemission.jpg" class="post-img">
+        <p>
+            After some thought I realised I cant just send a monkey to the moon which means I should really try doing other stuff before the mission. These things are:
+        </p>
+        
+        <div class="mission-list">
+            <div class="mission-item">
+                <strong>01: THE S.C.I.M.P.</strong><br>
+                Stratospheric Camera Imagery Mounted Platform. Will be a zond with a balloon on it to Scout the Sky.
+            </div>
+            <div class="mission-item">
+                <strong>02: O.R.A.N.G.U.T.A.N. BASE</strong><br>
+                Orbital Research And Next-Generation Universal Terrestrial Aerial Node. Will be a sky castle like the russian ISS module.
+            </div>
+        </div>
+    </article>
+
+    <article>
+        <h2>Cockpit Unit: Primary Fabrication</h2>
+        <img src="./cockpit-build.jpg" class="post-img">
+        <p>
+            I am currently working on a lot of things such as the Cockpit. 
+            It will be made out of 220L steel barrel for whopping 20 euros, 
+            but its worth it since I already cheaped out on the nav pannel. 
+            I have made diy Artificial horizon indicator and a lot more.
+        </p>
+    </article>
+
+    <article>
+        <h2>Thermal Shielding: aluminum foil</h2>
+        <img src="./aluminum-foil.jpg" class="post-img">
+        <p>
+            Since space is not actully cold but really really hot at least in orbit, 
+            I am looking for materials to cover the rocket with that would be:<br><br>
+            A: Beta Cloth (but its expensive and my mom would kill me for bringing fiberglass home)<br>
+            B: cotton fabric to simulate Beta Cloth with aluminum foil under it
+        </p>
+    </article>
+
+    <article style="border-left: 1px solid #00ff00;">
+        <h2 style="color: #00ff00;">I am sending an ape to the moon and theres a lot You can do to stop Me</h2>
+    </article>
+
+</div>
+
+<footer>
+    &copy; 2026 APEALLON AEROSPACE - FOR INTERNAL USE ONLY
+</footer>
+
+<script>
+    const scene = document.getElementById('scene');
+    const bg = document.getElementById('bg');
+    const fg = document.getElementById('fg');
+
+    scene.addEventListener('mousemove', (e) => {
+        const rect = scene.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        
+        bg.style.transform = `translate(${x * 40}px, ${y * 40}px) scale(1.05)`;
+        fg.style.transform = `translate(${x * -80}px, ${y * -30}px)`;
+    });
+
+    scene.addEventListener('mouseleave', () => {
+        bg.style.transform = `translate(0, 0) scale(1)`;
+        fg.style.transform = `translate(0, 0)`;
+    });
+</script>
+
+</body>
+</html>
